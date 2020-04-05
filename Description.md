@@ -18,7 +18,7 @@ For modded tile types you could also add movement rules. Say you have a lava til
 
 ## How to Use
 
-TODO
+[A working example for how to use the mod](../How-To-Use)
 
 ## How to Add to your Mod
 
