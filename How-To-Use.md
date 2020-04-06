@@ -2,7 +2,9 @@
 
 We'll walk through an example here, and explain how to add each of the available features to a mod. Let's start with a new animal, a Sand Worm.
 
-[[https://github.com/MSeal/RimworldTerrainMovementKit/blob/master/Pics/sandseal_adult_east.png|alt=sandseal]]
+[[https://github.com/MSeal/RimworldTerrainMovementKit/blob/master/Pics/sandseal_adult_east.png|alt=Stuart Little]]
+
+This one is named Stuart Little.
 
 ## Adding a Speed stat
 
@@ -46,7 +48,7 @@ To start let's copy MoveSpeed's definition and replace the `defName`, `label`, `
 </Defs>
 ```
 
-This add a `SandDrillingSpeed` stat which we'll make matter later on.
+This adds a `SandDrillingSpeed` stat which we'll both add to Stuart Little, and map to our `TerrainDef` later on.
 
 ### Applying `SandDrillingSpeed` to a pawn
 
@@ -54,7 +56,7 @@ With a new stat we'll want to add this stat to our pawn in `Defs/ThingDefs_Races
 
 ```xml
   <ThingDef ParentName="AnimalThingBase">
-    <defName>Sand Worm</defName>
+    <defName>SandWorm</defName>
     <label>worm</label>
     <description>A large predatory worm that only lurks in sands.</description>
     <statBases>
@@ -64,7 +66,9 @@ With a new stat we'll want to add this stat to our pawn in `Defs/ThingDefs_Races
     ...
 ```
 
-We made the Sand Worm have a MoveSpeed of 1 but a SandDrillingSpeed of 8, meaning we intend for this guy to be quite fast in sand.
+We made the Stuart Little now have a MoveSpeed of 1 but a SandDrillingSpeed of 8, meaning we intend for this guy to be quite fast in sand.
+
+[[https://github.com/MSeal/RimworldTerrainMovementKit/blob/master/Pics/sandworm_speed.png|alt=Speedy Sands]]
 
 ## Adding a pathCost stat
 
@@ -214,7 +218,11 @@ To make pawns avoid the terrain tag we just added we need another `ModExtensionD
   ...
 ```
 
-This tells the TMK kit to restrict this pawn to `Sandy` tagged terrain only. Alternatively if we wanted the worm to just avoid certain terrain types we could have added the following.
+This tells the TMK kit to restrict Stuart Little to `Sandy` tagged terrain only.
+
+[[https://github.com/MSeal/RimworldTerrainMovementKit/blob/master/Pics/sandworm_restriction_zone.png|alt=restricted]]
+
+Alternatively if we wanted the worm to just avoid certain terrain types we could have added the following.
 
 ```xml
   ...
@@ -227,10 +235,5 @@ This tells the TMK kit to restrict this pawn to `Sandy` tagged terrain only. Alt
   ...
 ```
 
-This would constrain the Worms to avoid water rather than stay only on sand.
+This would constrain the Worms to avoid water rather than stay only on sand. Now Stuart Little is stuck to this area:
 
-## Final Results
-
-TODO IMAGE HERE
-
-TODO FOLDER STRUCTURE HERE
