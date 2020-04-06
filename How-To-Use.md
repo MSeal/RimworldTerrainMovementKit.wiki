@@ -2,6 +2,8 @@
 
 We'll walk through an example here, and explain how to add each of the available features to a mod. Let's start with a new animal, a Sand Worm.
 
+[[https://github.com/MSeal/RimworldTerrainMovementKit/blob/master/Pics/sandseal_adult_east.png|alt=sandseal]]
+
 ## Adding a Speed stat
 
 The idea is that on desert maps this animal should move faster through sand than other terrain, while other pawns should move slower through sand.
