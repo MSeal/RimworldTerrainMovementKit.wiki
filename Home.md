@@ -40,3 +40,6 @@ If the mods above are not present it will still check for mod load orders of thi
 
 If you're curious about internal details, [this is how the change](../How-It-Works) is achieved and what functions it primarily manipulates.
 
+## FAQ
+
+The [FAQ](../FAQ) has answers to some common questions about the library.
