@@ -4,6 +4,8 @@
 
 A mod for other mods to add terrain specific movement options and restrictions
 
+[[https://github.com/MSeal/RimworldTerrainMovementKit/blob/master/Pics/Logo.png|alt=TMK]]
+
 ## Description
 
 This mod is for other mods to use, it has no direct benefit to players without writing additional rules for terrain / pawns based.
