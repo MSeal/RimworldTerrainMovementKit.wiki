@@ -14,6 +14,9 @@ return speed / cost;
 
 ## Unreachable Terrain
 
-To enforce unreachable terrain the TerrainMovementPawnRestrictions found on a pawn are used inside `CanReach` and `CanReachImmediate`.
+To enforce unreachable terrain the `TerrainMovementPawnRestrictions` found on a pawn are used inside `CanReach` and `CanReachImmediate` to mark reach-ability as negative.
 
-...
+
+## Pawn Extensions
+
+Most of the terrain aware calculations done are inside a static extension class of `Pawn`. These add `TerrrainAware<OriginalMethod>` methods that perform the `<OriginalMethod>` operation with an extra `TerrainDef` argument. These are unlikely the conflict, though the way pathing is rewritten the original methods are rarely if ever called now.
