@@ -1,6 +1,6 @@
 # How It Works
 
-The Terrain Movement Kit works by overwriting the `PathFinder` class and replacing calculations for cost of movement with terrain and pawn aware versions. The algorithm so far (could use a change to A*...) has stayed the same, but the class had to be replaced due to the entire class being private and the `FindPath` method being exceedingly long.
+The Terrain Movement Kit works by overwriting the `PathFinder` class and the `CostToMoveIntoCell` function from `Pawn_PathFollower` and replacing calculations for cost of movement with terrain and pawn aware versions. The algorithm so far (could use a change to A*...) has stayed the same, but the class had to be replaced due to the entire class being private and the `FindPath` method being exceedingly long.
 
 ## The Calculation
 
