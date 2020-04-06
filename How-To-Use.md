@@ -119,7 +119,7 @@ We have some new `StatDef`s but they're tied to any terrain tile yet. Let's patc
 
 This patch does a safe addition of a new statBases to include `pathCostSandDrilling` with a value of `2`, which means moving through sand with a `SandDrillingSpeed` stat will be the same ratio of expense as `MoveSpeed` over `Soil`. Technically you can skip this step if you want to use `MoveSpeed` for everything, but we add it here because you may want to differentiate terrain movements by statistic.
 
-## Patching ModExtension
+## Patching Terrain ModExtension
 
 For the final piece, we need to add a mod extension to tell the TMK library how to include our new stats in pathing calculations. To do this we're going to add a [DefModExtension](https://rimworldwiki.com/wiki/Modding_Tutorials/DefModExtension).
 
@@ -164,8 +164,73 @@ Now since Sand is an already existing `Def` we'll actually need to patch it by a
 
 And now we've registered our `SandDrillingSpeed` and `pathCostSandDrilling` stats with `Sand` terrain! Pawns will now prioritize using these stat combinations for moving through sand when they faster to use than `MoveSpeed` and `pathCost` respectfully.
 
-TODO IMAGE HERE
-
 ## Adding Terrain Restrictions
 
-...
+Say we're now happy with our speed sand worm, but we want it to be a little more thematic and be **required** to stay on `Sand` and not travel elsewhere. That's possible as well.
+
+### Patch Terrain Tag
+
+To enable this feature our `Sand` `TerrainDef` needs to have an appropriate tag. Let's add `Sandy` to `Patches/PatchSand.xml`.
+
+```xml
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationTest">
+        <xpath>*/TerrainDef[defName = "Sand"]/tags</xpath>
+        <success>Invert</success>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>*/TerrainDef[defName = "Sand"]</xpath>
+        <value>
+          <tags/>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>*/TerrainDef[defName = "Sand"]/tags</xpath>
+    <value>
+      <li>Sandy</li>
+    </value>
+  </Operation>
+```
+
+This groups terrain together by tag so we can lookup when pathing if movement is allowed.
+
+### Add Pawn ModExtension
+
+To make pawns avoid the terrain tag we just added we need another `ModExtensionDef` in our `Defs/ThingDefs_Races/SandWorm.xml` file.
+
+```xml
+  ...
+  </statBases>
+  <modExtensions>
+    <li Class="TerrainMovement.TerrainMovementPawnRestrictions">
+      <stayOnTerrainTag>Sandy</stayOnTerrainTag>
+    </li>
+  </modExtensions>
+  ...
+```
+
+This tells the TMK kit to restrict this pawn to `Sandy` tagged terrain only. Alternatively if we wanted the worm to just avoid certain terrain types we could have added the following.
+
+```xml
+  ...
+  </statBases>
+  <modExtensions>
+    <li Class="TerrainMovement.TerrainMovementPawnRestrictions">
+      <stayOffTerrainTag>Water</stayOffTerrainTag>
+    </li>
+  </modExtensions>
+  ...
+```
+
+This would constrain the Worms to avoid water rather than stay only on sand.
+
+## Final Results
+
+TODO IMAGE HERE
+
+TODO FOLDER STRUCTURE HERE
