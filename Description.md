@@ -22,7 +22,7 @@ For modded tile types you could also add movement rules. Say you have a lava til
 
 ## How to Add to your Mod
 
-The mod can be used as a mod dependency OR as a [direct DLL](https://github.com/MSeal/RimworldTerrainMovementKit/releases) in your mod assemblies. If you use the second option, be advised that you should add the following to your About.xml to help ensure multiple mods using the same kit will load the latest version.
+The mod can be used as a mod dependency OR as a [direct DLL](https://github.com/MSeal/RimworldTerrainMovementKit/releases) in your mod assemblies by extracting TerrainMovementKit.dll (you only need the DLL). If you use the second option, be advised that you should add the following to your About.xml to help ensure multiple mods using the same kit will load the latest version.
 
 ```xml
 <ModMetaData>
@@ -34,4 +34,4 @@ The mod can be used as a mod dependency OR as a [direct DLL](https://github.com/
     ...
 ```
 
-If the mods above are not present it will still check for mod load orders of this library DLL and emit an error message (but still load) if it detects a later version lower in the users mod list.
+If the mods above are not present it will still check for mod load orders of this library DLL and emit an error message (but still load) if it detects a later version lower in the user's mod list.
