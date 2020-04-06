@@ -218,7 +218,7 @@ To make pawns avoid the terrain tag we just added we need another `ModExtensionD
   ...
 ```
 
-This tells the TMK kit to restrict Stuart Little to `Sandy` tagged terrain only.
+This tells the TMK kit to restrict Stuart Little to `Sandy` tagged terrain only. Now Stuart Little is stuck to this area:
 
 [[https://github.com/MSeal/RimworldTerrainMovementKit/blob/master/Pics/sandworm_restriction_zone.png|alt=restricted]]
 
@@ -235,5 +235,4 @@ Alternatively if we wanted the worm to just avoid certain terrain types we could
   ...
 ```
 
-This would constrain the Worms to avoid water rather than stay only on sand. Now Stuart Little is stuck to this area:
-
+This would constrain the Worms to avoid water rather than stay only on sand.
