@@ -118,3 +118,54 @@ We have some new `StatDef`s but they're tied to any terrain tile yet. Let's patc
 ```
 
 This patch does a safe addition of a new statBases to include `pathCostSandDrilling` with a value of `2`, which means moving through sand with a `SandDrillingSpeed` stat will be the same ratio of expense as `MoveSpeed` over `Soil`. Technically you can skip this step if you want to use `MoveSpeed` for everything, but we add it here because you may want to differentiate terrain movements by statistic.
+
+## Patching ModExtension
+
+For the final piece, we need to add a mod extension to tell the TMK library how to include our new stats in pathing calculations. To do this we're going to add a [DefModExtension](https://rimworldwiki.com/wiki/Modding_Tutorials/DefModExtension).
+
+```xml
+<modExtensions>
+  <li Class="TerrainMovement.TerrainMovementStatDef">
+    <pawnSpeedStat>SandDrillingSpeed</pawnSpeedStat>
+    <terrainPathCostStat>pathCostSandDrilling</terrainPathCostStat>
+  </li>
+</modExtensions>
+```
+
+Now since Sand is an already existing `Def` we'll actually need to patch it by adding this to `Patches/PatchSand.xml`.
+
+```xml
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationTest">
+        <xpath>*/TerrainDef[defName = "Sand"]/modExtensions</xpath>
+        <success>Invert</success>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>*/TerrainDef[defName = "Sand"]</xpath>
+        <value>
+          <modExtensions/>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>*/TerrainDef[defName = "Sand"]/modExtensions</xpath>
+    <value>
+      <li Class="TerrainMovement.TerrainMovementStatDef">
+        <pawnSpeedStat>SandDrillingSpeed</pawnSpeedStat>
+        <terrainPathCostStat>pathCostSandDrilling</terrainPathCostStat>
+      </li>
+    </value>
+  </Operation>
+```
+
+And now we've registered our `SandDrillingSpeed` and `pathCostSandDrilling` stats with `Sand` terrain! Pawns will now prioritize using these stat combinations for moving through sand when they faster to use than `MoveSpeed` and `pathCost` respectfully.
+
+TODO IMAGE HERE
+
+## Adding Terrain Restrictions
+
+...
