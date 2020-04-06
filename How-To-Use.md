@@ -14,7 +14,7 @@ To start let's copy MoveSpeed's definition and replace the `defName`, `label`, `
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
   <StatDef>
-    <defName>SandSpeed</defName>
+    <defName>SandDrillingSpeed</defName>
     <label>sand speed</label>
     <description>Speed of movement in cells per second through sand.</description>
     <category>BasicsPawn</category>
@@ -46,26 +46,75 @@ To start let's copy MoveSpeed's definition and replace the `defName`, `label`, `
 </Defs>
 ```
 
-This add a `SandSpeed` stat which we'll make matter later on.
+This add a `SandDrillingSpeed` stat which we'll make matter later on.
 
-### Applying `SandSpeed` to a pawn
+### Applying `SandDrillingSpeed` to a pawn
 
 With a new stat we'll want to add this stat to our pawn in `Defs/ThingDefs_Races/SandWorm.xml`.
 
 ```xml
-<ThingDef ParentName="AnimalThingBase">
-  <defName>Sand Worm</defName>
-  <label>worm</label>
-  <description>A large predatory worm that only lurks in sands.</description>
-  <statBases>
-    <MoveSpeed>1.0</MoveSpeed>
-    <SandSpeed>8.0</SandSpeed>
-  </statBases>
-  ...
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>Sand Worm</defName>
+    <label>worm</label>
+    <description>A large predatory worm that only lurks in sands.</description>
+    <statBases>
+      <MoveSpeed>1.0</MoveSpeed>
+      <SandDrillingSpeed>8.0</SandDrillingSpeed>
+    </statBases>
+    ...
 ```
 
-We made the Sand Worm have a MoveSpeed of 1 but a SandSpeed of 8, meaning we intend for this guy to be quite fast in sand.
+We made the Sand Worm have a MoveSpeed of 1 but a SandDrillingSpeed of 8, meaning we intend for this guy to be quite fast in sand.
 
 ## Adding a pathCost stat
 
+Before we use this stat in the mod entirely let's add one more thing, a new `pathCost` stat. The game traditionally provides a field called `pathCost` on all terrain. This was used to calculate how slow it is to move through certain terrain types. However some terrain can support multiple movement types, like water tiles where you might want to be able to walk or swim depending on which is faster.
 
+Thus we're going to add a `pathCostSandDrilling` to `Defs/Stats/Stats_Sand.xml`.
+
+```xml
+  <StatDef>
+    <defName>pathCostSandDrilling</defName>
+    <label>path cost for drilling through sand</label>
+    <description>The pathing addition for passing through via sand drilling.</description>
+    <category>BasicsNonPawn</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <hideAtValue>0</hideAtValue>
+    <toStringStyle>FloatOne</toStringStyle>
+    <applyFactorsIfNegative>false</applyFactorsIfNegative>
+  </StatDef>
+```
+
+## Patching Sand
+
+We have some new `StatDef`s but they're tied to any terrain tile yet. Let's patch the `Sand` `TerrainDef` now to add our new pathCost and move stats in `Patches/PatchSand.xml`.
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationTest">
+        <xpath>*/TerrainDef[defName = "Sand"]/statBases</xpath>
+        <success>Invert</success>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>*/TerrainDef[defName = "Sand"]</xpath>
+        <value>
+          <statBases/>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>*/TerrainDef[defName = "Sand"]/statBases</xpath>
+    <value>
+      <pathCostSandDrilling>2</pathCostSandDrilling>
+    </value>
+  </Operation>
+</Patch>
+```
+
+This patch does a safe addition of a new statBases to include `pathCostSandDrilling` with a value of `2`, which means moving through sand with a `SandDrillingSpeed` stat will be the same ratio of expense as `MoveSpeed` over `Soil`. Technically you can skip this step if you want to use `MoveSpeed` for everything, but we add it here because you may want to differentiate terrain movements by statistic.
