@@ -20,7 +20,7 @@ For modded tile types you could also add movement rules. Say you have a lava til
 
 ## How to Use
 
-[A working example for how to use the mod](../How-To-Use)
+Check out this [[working example|How-To-Use]] for how to use the mod. It details the various XML attributes needed to apply the kit. No C# is needed to get terrain specific functionality.
 
 ## How to Add to your Mod
 
@@ -40,7 +40,7 @@ If the mods above are not present it will still check for mod load orders of thi
 
 ## How it Works
 
-If you're curious about internal details, [this is how the change](../How-It-Works) is achieved and what functions it primarily manipulates.
+If you're curious about internal details, [[this is how the change|How-It-Works]][this is how the change](../How-It-Works) is achieved and what functions it primarily manipulates.
 
 ## FAQ
 
