@@ -40,7 +40,7 @@ If the mods above are not present it will still check for mod load orders of thi
 
 ## How it Works
 
-If you're curious about internal details, [[this is how the change|How-It-Works]][this is how the change](../How-It-Works) is achieved and what functions it primarily manipulates.
+If you're curious about internal details, [[this is how the change|How-It-Works]] is achieved and what functions it primarily manipulates.
 
 ## FAQ
 
