@@ -1,6 +1,6 @@
 # How To Use
 
-We'll walk through an example here, and explain how to add each of the available features to a mod. Let's start with a new animal, a Sand Worm.
+We'll walk through an example here, and explain how to add each of the available features to a mod. To add terrain movement rules you only need XML -- no C# required. Let's start with a new animal, a Sand Worm.
 
 [[https://github.com/MSeal/RimworldTerrainMovementKit/blob/master/Pics/sandseal_adult_east.png|alt=Stuart Little]]
 
