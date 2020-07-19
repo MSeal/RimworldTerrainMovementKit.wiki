@@ -8,9 +8,15 @@ A mod for other mods to add terrain specific movement options and restrictions
 
 ## Description
 
-This mod is for other mods to use, it has no direct benefit to players without writing additional rules for terrain / pawns based.
+This mod is for other mods to use, it has no direct benefit to players without writing additional rules for terrain / pawns based. In short the mod adds the ability to:
 
-What the mod provides is a toolkit for adding rules and statistics for managing movement on various terrain types to the game. It makes pawns respect new Speed baseStats for both moving through a type of terrain and for planning pathing through that terrain. It also allows you to specify new pathCost stats to pair with Speed stats in order for pawns with the stat to move at a different speed than pawns without the stat. And finally it adds rules such that pawns can be restricted to certain terrain, or not able to enter other terrain.
+- Set custom StatDefs to moving over certain Terrain faster/slower
+- Customize what terrain pawns can/can't enter
+- Allow gear to modify movement speed in certain Terrains
+- Customize pawn textures when using new movement stats
+- Several other minor movement controls effects from combining extension features
+
+This toolkit is designed to add rules and statistics for managing movement on various terrain types to the game. It makes pawns respect new Speed baseStats for both moving through a type of terrain and for planning pathing through that terrain. It also allows you to specify new pathCost stats to pair with Speed stats in order for pawns with the stat to move at a different speed than pawns without the stat. And finally it adds rules such that pawns can be restricted to certain terrain, or not able to enter other terrain.
 
 ### **Compatibility Warning!**
 
