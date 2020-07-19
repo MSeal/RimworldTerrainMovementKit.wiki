@@ -12,6 +12,10 @@ This mod is for other mods to use, it has no direct benefit to players without w
 
 What the mod provides is a toolkit for adding rules and statistics for managing movement on various terrain types to the game. It makes pawns respect new Speed baseStats for both moving through a type of terrain and for planning pathing through that terrain. It also allows you to specify new pathCost stats to pair with Speed stats in order for pawns with the stat to move at a different speed than pawns without the stat. And finally it adds rules such that pawns can be restricted to certain terrain, or not able to enter other terrain.
 
+### **Compatibility Warning!**
+
+This mod has been testing with a number of other mods that might have conflicts and had no reported issues so far. However, there are some compatibility steps that haven't been taken yet so other mods which manipulate pathing may not work or may disable the terrain kit pathing patches. If you run into one of these please open an issue or report on the steam page.
+
 ### What's an example of using this mod?
 
 The [SwimmingKit](https://steamcommunity.com/sharedfiles/filedetails/?id=1542399915) mod uses this mod to enable SwimSpeed to affect movement in water. It also add the aquatic tag in a mod extension to make pawns only able to traverse water tiles. This is being used in the [Biomes!](https://steamcommunity.com/sharedfiles/filedetails/?id=2038001322) to support Sharks, Turtles, and other semi-aquatic or fully aquatic animals.
