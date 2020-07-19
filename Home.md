@@ -49,3 +49,7 @@ If you're curious about internal details, [[this is how the change|How-It-Works]
 ## FAQ
 
 The [FAQ](../FAQ) has answers to some common questions about the library.
+
+### Discord
+
+The [Biomes! Mod Channel](https://discord.com/channels/143756496851697666/407307045637718017) is a good place to ask more in-depth questions, though issues on github are better for reporting bugs.
