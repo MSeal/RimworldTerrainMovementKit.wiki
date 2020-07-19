@@ -1,6 +1,6 @@
 # Extended How to Use
 
-Beyond the [[working example|basics]], this page outlines some neat features that allow for more in-depth integration of terrain-type movement rules.
+Beyond the [[basic how-to-use|How-To-Use]], this page outlines some neat features that allow for more in-depth integration of terrain-type movement rules.
 
 ## Gearing Up
 
