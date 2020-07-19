@@ -24,7 +24,7 @@ For modded tile types you could also add movement rules. Say you have a lava til
 
 ## How to Use
 
-Check out this [[working example|How-To-Use]] for how to use the mod. It details the various XML attributes needed to apply the kit. No C# is needed to get terrain specific functionality. Some advanced use-cases are captured in the [[extended use|Extended How-To-Use]] section.
+Check out this [[working example|How-To-Use]] for how to use the mod. It details the various XML attributes needed to apply the kit. No C# is needed to get terrain specific functionality. Some advanced use-cases are captured in the [[extended use|Extended-How-to-Use]] section.
 
 ## How to Add to your Mod
 
