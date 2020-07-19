@@ -48,7 +48,7 @@ If you're curious about internal details, [[this is how the change|How-It-Works]
 
 ## FAQ
 
-The [FAQ](../FAQ) has answers to some common questions about the library.
+The [[FAQ|FAQ]] has answers to some common questions about the library.
 
 ### Discord
 
